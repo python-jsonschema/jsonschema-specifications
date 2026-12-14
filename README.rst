@@ -4,7 +4,7 @@
 
 |PyPI| |Pythons| |CI| |ReadTheDocs|
 
-JSON support files from the `JSON Schema Specifications <https://json-schema.org/specification.html>`_ (metaschemas, vocabularies, etc.), packaged for runtime access from Python as a `referencing-based Schema Registry <https://referencing.readthedocs.io/en/stable/api/#referencing.Registry>`_.
+JSON support files from the `JSON Schema Specifications <https://json-schema.org/specification.html>`_ (metaschemas, vocabularies, etc.), packaged for runtime access from Python as a `referencing-based Schema Registry <https://referencing.readthedocs.io/en/stable/api/#referencing.Registry>`_, alongside per-dialect static ``TypedDict`` definitions for authoring schemas in Python.
 
 .. |PyPI| image:: https://img.shields.io/pypi/v/jsonschema-specifications.svg
   :alt: PyPI version

@@ -127,7 +127,16 @@ def typing(session):
     """
     install(session, "dev")
     session.install("ty")
-    session.run("ty", "check", *session.posargs, PACKAGE)
+    session.run(
+        "ty",
+        "check",
+        "--python-version",
+        session.python,
+        *session.posargs,
+        PACKAGE,
+        ROOT / "tests",
+    )
+    session.run("python", ROOT / "tests" / "typing_examples.py")
 
 
 @session(tags=["docs"])
