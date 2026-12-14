@@ -2,19 +2,15 @@
 Load all the JSON Schema specification's official schemas.
 """
 
+from collections.abc import Iterator
+from importlib.resources import files
 import json
 
-try:
-    from importlib.resources import files
-except ImportError:
-    from importlib_resources import (  # type: ignore[import-not-found, no-redef]
-        files,
-    )
-
 from referencing import Resource
+from referencing.jsonschema import SchemaResource
 
 
-def _schemas():
+def _schemas() -> Iterator[SchemaResource]:
     """
     All schemas we ship.
     """

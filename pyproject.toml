@@ -8,7 +8,7 @@ source = "vcs"
 [project]
 name = "jsonschema-specifications"
 description = "The JSON Schema meta-schemas and vocabularies, exposed as a Registry"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 readme = "README.rst"
 license = "MIT"
 license-files = ["COPYING"]
@@ -27,11 +27,10 @@ classifiers = [
   "Intended Audience :: Developers",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
   "Topic :: File Formats :: JSON",
@@ -40,6 +39,18 @@ classifiers = [
 dynamic = ["version"]
 dependencies = [
   "referencing>=0.31.0",
+]
+
+[dependency-groups]
+dev = ["pytest>9"]
+docs = [
+  "furo",
+  "pygments-github-lexers",
+  "sphinx-copybutton",
+  "sphinx>5",
+  "sphinxcontrib-spelling>5",
+  "sphinxext-opengraph",
+  "pyenchant>=3.3.0rc1",  # Until pyenchant/pyenchant#302 is released...
 ]
 
 [project.urls]
@@ -56,7 +67,7 @@ skip_covered = false
 
 [tool.coverage.run]
 branch = true
-source = ["jsonschema-specifications"]
+source = ["jsonschema_specifications"]
 dynamic_context = "test_function"
 
 [tool.coverage.report]
@@ -73,6 +84,9 @@ ignore = [
   "D000",  # see PyCQA/doc8#125
   "D001",  # one sentence per line, so max length doesn't make sense
 ]
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
 
 [tool.ruff]
 line-length = 79
@@ -92,6 +106,7 @@ ignore = [
   "B905",  # No need for explicit strict, this is simply zip's default behavior
   "C408",  # Calling dict is fine when it saves quoting the keys
   "C901",  # Not really something to focus on
+  "COM812",  # Conflicts with ruff format
   "CPY",  # No need for copyright notices.
   "D105",  # It's fine to not have docstrings for magic methods.
   "D107",  # __init__ especially doesn't need a docstring
